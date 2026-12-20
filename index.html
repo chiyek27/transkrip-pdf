@@ -7,7 +7,7 @@
 <title>Transkrip PDF</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWE4ZjY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQ1YTQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTcgMTFoMjJsMTAgMTB2MzJhMyAzIDAgMCAxLTMgM0gxN2EzIDMgMCAwIDEtMy0zVjE0YTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM5IDExdjdhMyAzIDAgMCAwIDMgM2g3eiIgZmlsbD0iI2JmZTNkNSIvPjxnIHN0cm9rZT0iIzEyNmI0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMSAyOGgxNE0yMSAzNWgyMk0yMSA0Mmg5Ii8+PC9nPjxnIHN0cm9rZT0iIzEyNmI0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii41NSI+PHBhdGggZD0iTTQzIDI5djE0Ii8+PC9nPjxjaXJjbGUgY3g9IjQ3IiBjeT0iNDciIHI9IjkiIGZpbGw9IiNmMmI2MzIiLz48cGF0aCBkPSJNNDMgNDdsMyAzIDUtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcyMzFlIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+">
 <script>(function(){try{if(localStorage.getItem("tp_auth")!=="1"&&sessionStorage.getItem("tp_auth")!=="1")document.documentElement.classList.add("lock");else if(sessionStorage.getItem("tp_lp")!=="1")document.documentElement.classList.add("pick")}catch(e){document.documentElement.classList.add("lock")}})()</script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--bg:#f2f5f3;--pn:#fff;--tx:#17231e;--mu:#5f6f68;--ac:#126b4e;--on:#fff;--bd:#d3ddd8;--wr:#b3412a;--hl:#e4f2ec}
@@ -83,7 +83,7 @@ textarea{width:100%;resize:vertical}
 .vc i{color:var(--mu);font-style:normal}
 #wt{position:fixed;z-index:20;background:var(--tx);color:var(--bg);border-radius:8px;padding:7px 12px;font-size:13px;max-width:260px;pointer-events:none}
 #wt i{opacity:.7;font-style:normal}
-@media(max-width:860px){.spread{grid-template-columns:1fr}.rbar{position:static}.rpg{padding:16px 18px}}
+@media(max-width:860px){.spread{grid-template-columns:minmax(0,1fr)}.rbar{position:static}.rpg{padding:16px 18px}}
 dialog{border:1px solid var(--bd);background:var(--pn);color:var(--tx);border-radius:10px;width:min(500px,94vw)}
 dialog::backdrop{background:#0008}
 dialog label{display:block;font-size:12px;color:var(--mu);margin-bottom:8px}
@@ -520,12 +520,54 @@ html.lock body>:not(#lg):not(script){visibility:hidden}
 #qgen:disabled::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .7s linear infinite}
 /* kuis di Baca Transkrip */
 #v-baca[data-q="1"] :is(#t_pu,#t_id,#t_vk,#t_tts,#t_pdf,#rtop,#ttsr,#rsq,.rsz .sz:last-child){display:none}
-.qsum{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;margin-bottom:12px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh)}
+.qsum{position:sticky;top:3px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:6px 10px;padding:5px 12px;margin-bottom:6px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh)}
+/* pita kuis tetap solid: tidak tembus saat soal di-scroll */
+.qsum{box-shadow:var(--sh),0 0 0 3px var(--bg)}
+/* panel opsi Baca Transkrip: rapi, berkelompok, di layar lebar */
+/* label baris: ikon + teks di layar lebar, ikon saja di ponsel/potret */
+.rl{display:flex;align-items:center;gap:8px;color:var(--mu);font-weight:700}
+.rl .ri{width:18px;height:18px;flex:none;color:var(--ac)}
+@media(max-width:860px){
+ .rbar .rl{flex:0 0 26px;justify-content:center}
+ .rbar .rl .rt{display:none}
+ .rbar .rl .ri{width:21px;height:21px}
+ .rbar .rr>:is(.rsel,.rchips,.rsz){flex:1 1 0;width:auto;min-width:0}
+ .rbar .rr-nav .sp{display:none}
+}
+@media(min-width:861px){
+ .rbar{padding:8px 20px 10px}
+ .rbar .rr{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 0}
+ .rbar .rr+.rr{border-top:1px solid var(--bd2)}
+ .rbar .rl{flex:0 0 108px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+ .rbar .rr-nav select{height:36px;min-width:150px;max-width:260px;padding:0 10px;border-radius:10px}
+ .rbar .bstu{height:36px;padding:0 16px;border-radius:10px;font-weight:600}
+ .rbar .chip{height:34px;padding:0 15px;display:inline-flex;align-items:center}
+ .rbar .sz{gap:6px;color:var(--mu)}
+ .rbar .rsz .sz{padding:2px 4px 2px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--pn2);margin-right:6px}
+ .rbar .sz button{width:30px;height:30px;min-width:30px;padding:0;display:grid;place-items:center;border:0;background:transparent;border-radius:8px;font-size:16px;color:var(--tx)}
+ .rbar .sz button:hover{background:var(--hl);color:var(--ac)}
+ .rbar .sz b{min-width:46px}
+ .rbar #ttsr .sz{margin-right:12px}
+ .rbar #ttsr .sz select{height:34px;padding:0 10px;border-radius:10px;min-width:70px}
+ .rbar #tvs{min-width:200px}
+}
+.rwrap:has(>#qsum){padding-top:3px!important}
+.qsum::before{content:"";position:absolute;left:-3px;right:-3px;bottom:100%;height:80px;background:var(--bg);pointer-events:none}
 .qsum .okc{color:var(--ac)}
 .qsum .qloc{flex:1 1 0;min-width:0;text-align:center;font-weight:600;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-@media(max-width:600px){.qsum .qloc{order:3;flex:1 0 100%;padding:4px 0 0}}
+@media(max-width:600px){.qsum .qloc{order:3;flex:1 0 100%;padding:0}}
 .spread .qcard,.qcard{background:var(--pn);border:1px solid var(--bd2);border-radius:14px;padding:18px 22px;box-shadow:var(--sh)}
 .qcard+.qcard{margin-top:14px}
+#qend{margin-top:14px}#qend:empty{display:none}
+.qres{text-align:center}.qres .rph{justify-content:center;gap:12px}
+.qres .qscore{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0 6px}
+.qres .qscore b{font-size:2.4rem;line-height:1.1;color:var(--ac)}.qres .qscore span{color:var(--mu,inherit)}
+.qres .qact{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:14px}
+.qres .qact button{min-height:44px;padding:0 22px;border-radius:10px;font-weight:600}
+@media(max-width:600px){.qres .qact{flex-direction:column-reverse}.qres .qact button{width:100%}}
+.qcard{min-width:0;max-width:100%;box-sizing:border-box}
+.qcard .qin{flex-wrap:wrap}.qcard .qin input{flex:1 1 140px}
+@media(max-width:600px){.qcard{padding:14px 14px}.qo{padding:8px 10px;gap:8px}}
 .qcard.ok{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
 .qcard.bad{border-color:color-mix(in srgb,var(--wr) 55%,var(--bd))}
 .qcard .qtx{padding:10px 14px;margin-bottom:10px;background:var(--pn2);border-radius:10px}
@@ -594,7 +636,7 @@ html.pick:not(.lock),html.pick:not(.lock) body{overflow:hidden}
 .lang-ar .tbr{direction:rtl;padding-right:46px}
 .lang-ar .tbr .say-b{left:auto;right:0;top:12px}
 /* ---------- font: Arab (Naskh) + Indonesia (Inter), cocok web dan ponsel ---------- */
-html.lang-ar{--far:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","Droid Arabic Naskh","Segoe UI","Traditional Arabic",serif;--faui:"Noto Sans Arabic","Segoe UI","Geeza Pro","Droid Arabic Naskh",system-ui,sans-serif;--fid:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fmix:"Inter","Noto Naskh Arabic","Amiri","Geeza Pro","Droid Arabic Naskh","Segoe UI",system-ui,sans-serif}
+html.lang-ar{--far:"Scheherazade New",Amiri,"Noto Naskh Arabic",serif;--faui:"Noto Sans Arabic","Segoe UI","Geeza Pro","Droid Arabic Naskh",system-ui,sans-serif;--fid:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fmix:"Inter","Scheherazade New",Amiri,"Noto Naskh Arabic",serif}
 .lang-ar body,.lang-ar button,.lang-ar input,.lang-ar select,.lang-ar textarea{font-family:var(--fid)}
 .lang-ar body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .lang-ar .rj,.lang-ar .tbh{font-kerning:normal;font-feature-settings:"liga","calt","mark","mkmk"}
@@ -602,7 +644,7 @@ html.lang-ar{--far:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","D
 .lang-ar .vc{font-family:var(--fid)}
 .lang-ar textarea.jp[dir=rtl]{font-family:var(--far)}
 .lang-ar .qi textarea,.lang-ar .qi input:not([type=radio]){font-family:var(--fmix)}
-@media(max-width:860px){.lang-ar .rid{font-size:15px}}
+
 /* ---------- kuis: rata tengah, arah teks otomatis ---------- */
 .lang-ar .qcard{text-align:center}
 .lang-ar .qcard .rph{justify-content:center;gap:12px}
@@ -625,6 +667,108 @@ html.lang-ar{--far:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","D
 .lang-ar .qcard .rph{direction:rtl}
 .lang-ar .qcard .rph b{display:inline-flex;gap:.4em;align-items:baseline;direction:rtl}
 .lang-ar .qcard .rph span{unicode-bidi:isolate}
+
+/* penyederhanaan menu */
+.hmw{position:relative;display:inline-block}
+#hmore{font-size:20px;line-height:1;padding:5px 13px;position:relative}
+#hmore.nokey::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--wr);border:2px solid var(--pn)}
+#hmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 28px #0004}
+#hmenu[hidden]{display:none}
+#hmenu button{text-align:left;border:0;background:none;width:100%;padding:11px 14px;border-radius:8px;font-size:14px}
+#hmenu button:hover{background:var(--hl)}
+#hmenu button{display:flex;align-items:center;gap:12px}
+#hmenu .hi{flex:none;width:19px;height:19px;color:var(--ac);opacity:.85}
+#hmenu button.on .hi,#hmenu button:hover .hi{opacity:1}
+#hmenu #bout .hi{color:var(--wr)}
+#hmenu #rarr{margin-left:-6px;font-size:11px}
+#hcur{display:inline-flex;align-items:center}
+#hcur .hi{width:22px;height:22px;color:var(--ac)}
+#hmore{padding:6px 10px 6px 12px!important;gap:8px!important}
+.mo{position:relative}
+.mo>summary{list-style:none;cursor:pointer;border:1px solid var(--bd);border-radius:8px;padding:2px 12px;font-size:17px;line-height:1.5;background:var(--pn);user-select:none}
+.mo>summary::-webkit-details-marker{display:none}
+.mo[open]>summary{background:var(--hl);color:var(--ac);border-color:var(--ac)}
+.mop{position:absolute;right:0;top:calc(100% + 6px);z-index:8;display:grid;gap:8px;width:max-content;max-width:min(340px,86vw);padding:10px;background:var(--pn);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 28px #0004}
+.mor{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mop select{max-width:150px}
+.qsum .qmw{order:1}
+.qsum .qm{order:4;flex:1 0 100%;justify-content:center;padding-top:8px;border-top:1px solid var(--bd2)}
+
+/* menu gabungan: halaman + pengaturan */
+header{z-index:35}
+#hmore{font-size:14px;display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;font-weight:600}
+#hmore .hd{font-size:20px;line-height:1;font-weight:400;color:var(--mu)}
+#hmenu{min-width:240px}
+#hmenu nav{display:flex;flex-direction:column;gap:2px;order:0;flex:none;overflow:visible;margin:0;padding:0;border:0}
+#hmenu nav button{width:100%;text-align:left;padding:11px 14px;border:0;border-radius:8px;font-size:14px;min-height:0;white-space:normal;color:var(--tx);font-weight:500;box-shadow:none;background:none}
+#hmenu nav button:hover{background:var(--hl)}
+#hmenu nav button.on{background:var(--hl);color:var(--ac);font-weight:600}
+.hgl{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);padding:8px 14px 2px}
+.hsep{border:0;border-top:1px solid var(--bd2);margin:6px 0 0}
+/* pilihan halaman tidak ikut mengecil */
+.rtop .pgr select{flex:0 0 auto;min-width:9em;padding-right:28px;text-overflow:clip}
+@media(max-width:600px){.rtop .pgr select{flex:1 1 auto;min-width:8em}}
+/* rapikan bilah halaman + pencarian */
+.rtop{gap:12px}
+.rtop .pgr{flex:0 0 auto;gap:6px}
+.rtop .pgr select{flex:0 0 auto;min-width:8.5em}
+.rtop #rct{margin:0 4px 0 6px;font-size:13px}
+.rsw{flex:1 1 220px;max-width:420px;min-width:0;gap:4px}
+.rsw input{flex:1 1 auto;min-width:90px;margin-right:4px}
+.rsw #rsn:empty{display:none}
+.rsw #rsn{padding:0 6px;font-size:13px}
+.rtop #tplay{margin-left:auto}
+@media(max-width:860px){.rtop .pgr{flex:1 1 auto}.rsw{flex:1 1 100%;max-width:none}.rtop #tplay{margin-left:0}}
+/* bilah halaman · cari · putar: rapi dan konsisten */
+.rtop{gap:10px 14px;align-items:center}
+.rtop .pgr button{height:38px;width:38px;min-width:38px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1;border-radius:10px}
+.rtop .pgr select{height:38px;padding:0 30px 0 12px;font-weight:500;border-radius:10px}
+.rtop #rct{color:var(--mu);font-size:13px;margin:0 2px 0 4px;white-space:nowrap}
+.rsw{position:relative;flex:1 1 240px;max-width:420px;min-width:0;display:flex;align-items:center;gap:2px;height:38px;box-sizing:border-box;padding:0 4px 0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--pn);transition:border-color .15s,box-shadow .15s}
+.rsw.on{border-color:var(--ac)}
+.rsw:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.rsw input{flex:1 1 auto;min-width:80px;height:34px;margin:0;padding:0 4px;border:0;background:transparent;box-shadow:none;outline:0;border-radius:0}
+.rsw #rsn{margin:0 4px;padding:2px 9px;min-width:0;font-size:12.5px;font-weight:600;color:var(--ac);background:var(--hl);border-radius:999px}
+.rsw #rsn.none{color:var(--wr);background:color-mix(in srgb,var(--wr) 12%,var(--pn))}
+.rsw button{flex:none;width:30px;min-width:30px;height:30px;padding:0;border:0;background:transparent;border-radius:8px;font-size:12px;display:grid;place-items:center;color:var(--tx);min-height:0}
+.rsw button:hover:not(:disabled){background:var(--hl);color:var(--ac)}
+.rsw button:disabled{opacity:.3;cursor:default}
+.rtop #tplay{height:38px;padding:0 18px;font-weight:600;border-radius:10px;min-width:136px!important;transition:background .15s,color .15s,box-shadow .15s}
+.rtop #tplay.playing{background:var(--pn);color:var(--ac);border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.rtop #tplay.paused{background:var(--hl);color:var(--ac);border-color:var(--ac)}
+@media(max-width:860px){.rtop #tplay{min-width:0!important}.rsw{height:40px}.rtop .pgr button,.rtop .pgr select,.rtop #tplay{height:40px}}
+/* panel Atur kuis: rapi di web dan HP */
+.qcard.qset{max-width:720px;margin:0 auto;padding:20px 26px 22px;text-align:left}
+.lang-ar .qcard.qset,.lang-ar .qcard.qset .qf{text-align:left}
+.qcard.qset .rph,.lang-ar .qcard.qset .rph{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px;direction:ltr;padding:0 0 14px;margin:0;border-bottom:1px solid var(--bd2)}
+.qset .rph b{font-size:19px;font-weight:600}
+.qset .rph span{font-size:12.5px;font-weight:600;color:var(--ac);background:var(--hl);border-radius:999px;padding:3px 12px}
+.qset .qf{display:block;padding:16px 0;border-top:0;border-bottom:1px solid var(--bd2)}
+.qset .ql{display:block;padding:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+.qset .qv{align-items:stretch;gap:14px}
+.qset .qtg{display:flex;flex-wrap:wrap;gap:8px}
+.qset .qgh{flex:1 0 100%;text-align:left;padding:0 2px;font-size:13px;font-weight:600;color:var(--mu);border-radius:6px}
+.qset .qgh:hover{color:var(--ac)}
+.lang-ar .qset .qgh{font-family:var(--far,inherit);font-size:15px}
+.qset .chip{min-height:40px;padding:8px 15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.qset .chip b{unicode-bidi:isolate;font-weight:600}
+.lang-ar .qset .chip b{font-family:var(--far,inherit);font-size:1.1em}
+.qset .chip.z0:not(.on){opacity:.45}
+.qset .qtg:has(.qgh) .chip.on::before{content:"✓";font-size:12px}
+.qset .lvg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qset .qrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.qset .qrow select{min-width:170px;height:42px;border-radius:10px;padding:0 12px}
+.qset .qrow .mu{flex:1 1 200px;font-size:13px}
+.qset .qact{display:flex;justify-content:flex-end;gap:10px;padding:18px 0 0;margin:0;border-top:0}
+.qset .qact button{min-height:44px;padding:0 22px;border-radius:10px;font-weight:600}
+@media(max-width:600px){
+ .qcard.qset{padding:16px 14px 18px}
+ .qset .lvg{grid-template-columns:repeat(2,1fr)}
+ .qset .chip{min-height:44px}
+ .qset .qrow select{width:100%}
+ .qset .qact{flex-direction:column-reverse}
+ .qset .qact button{width:100%;min-height:48px}
+}
 </style>
 </head>
 <body data-v="studio">
@@ -665,10 +809,7 @@ html.lang-ar{--far:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","D
 </script>
 <header>
 <span class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWE4ZjY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQ1YTQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTcgMTFoMjJsMTAgMTB2MzJhMyAzIDAgMCAxLTMgM0gxN2EzIDMgMCAwIDEtMy0zVjE0YTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM5IDExdjdhMyAzIDAgMCAwIDMgM2g3eiIgZmlsbD0iI2JmZTNkNSIvPjxnIHN0cm9rZT0iIzEyNmI0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMSAyOGgxNE0yMSAzNWgyMk0yMSA0Mmg5Ii8+PC9nPjxnIHN0cm9rZT0iIzEyNmI0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii41NSI+PHBhdGggZD0iTTQzIDI5djE0Ii8+PC9nPjxjaXJjbGUgY3g9IjQ3IiBjeT0iNDciIHI9IjkiIGZpbGw9IiNmMmI2MzIiLz48cGF0aCBkPSJNNDMgNDdsMyAzIDUtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcyMzFlIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="">Transkrip PDF</span>
-<nav>
-<button data-v="baca" id="rmenu" title="Baca Transkrip. Saat sudah di halaman ini, klik lagi untuk membuka menu tampilan">Baca Transkrip<span id="rarr"></span></button><button data-v="studio" class="on">Studio Kerja</button><button data-v="fmt">Acuan Format</button><button data-v="gl">Glosarium</button><button data-v="pan">Panduan</button>
-</nav>
-<button id="blang" onclick="pickLang()" title="Ganti bahasa transkrip">Bahasa</button><button id="bset" onclick="openSet()">Pengaturan AI</button><button id="bout" onclick="tpLogout()" title="Keluar dan kembali ke halaman masuk">Keluar</button>
+<span class="hmw"><button id="hmore" aria-haspopup="true" aria-expanded="false" aria-label="Menu: pindah halaman dan pengaturan" title="Pindah halaman, bahasa, pengaturan">&#8203;<span id="hcur"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="hd">⋯</span></button><div id="hmenu" hidden><nav><div class="hgl">Halaman</div><button data-v="baca" id="rmenu" title="Baca Transkrip. Saat sudah di halaman ini, klik lagi untuk membuka menu tampilan"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Baca Transkrip<span id="rarr"></span></button><button data-v="studio" class="on"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Studio Kerja</button><hr class="hsep"><div class="hgl">Acuan</div><button data-v="fmt"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Acuan Format</button><button data-v="gl"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Glosarium</button><button data-v="pan"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Panduan</button></nav><hr class="hsep"><div class="hgl">Pengaturan</div><button id="blang" onclick="pickLang()" title="Ganti bahasa transkrip"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="blt">Bahasa</span></button><button id="bset" onclick="openSet()"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Pengaturan AI</button><button id="bout" onclick="tpLogout()" title="Keluar dan kembali ke halaman masuk"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button></div></span>
 </header>
 
 <div class="view" id="v-studio" data-s="pdf" data-o="">
@@ -701,13 +842,13 @@ html.lang-ar{--far:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","D
 
 <div class="view" id="v-baca" hidden>
 <div class="rbar">
-<div class="rr"><span class="rsel"><select id="rsc" onchange="selC(+this.value)" aria-label="Buku"></select><select id="rsb" onchange="selB(+this.value)" aria-label="Bab"></select><select id="rss" onchange="selS(+this.value)" aria-label="Sub Bab" title="Sub Bab"></select><select id="rsu" onchange="selSS(+this.value)" aria-label="Sub Sub Bab" title="Sub Sub Bab" hidden></select></span>
-<span class="rchips"><button class="chip" id="t_fg" onclick="rt('fg')" title="Furigana di atas kanji. Mode Samar: muncul saat kursor di atas kata"></button><button class="chip" id="t_pu" onclick="rt('pu')" title="Kata bergaris titik-titik: arahkan kursor atau ketuk untuk melihat bacaan dan artinya"></button><button class="chip" id="t_id" onclick="rt('id')"></button><button class="chip" id="t_vk" onclick="rt('vk')"></button><button class="chip" id="t_tts" onclick="rt('tts')"></button><button class="chip" id="t_pdf" onclick="rt('pdf')" title="Tampilkan halaman PDF asli. Ketuk kartu halaman untuk memilih halaman PDF yang ditampilkan"></button></span>
+<div class="rr rr-nav"><span class="rl" title="Bahan"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg><span class="rt">Bahan</span></span><span class="rsel"><select id="rsc" onchange="selC(+this.value)" aria-label="Buku"></select><select id="rsb" onchange="selB(+this.value)" aria-label="Bab"></select><select id="rss" onchange="selS(+this.value)" aria-label="Sub Bab" title="Sub Bab"></select><select id="rsu" onchange="selSS(+this.value)" aria-label="Sub Sub Bab" title="Sub Sub Bab" hidden></select></span>
 <span class="sp"></span><button class="bstu" onclick="view('studio')">Buka di Studio</button></div>
-<div class="rr"><span class="rsz"><span class="sz">Jepang <button onclick="rz('fj',-2)" aria-label="Kecilkan">−</button><b id="zjp"></b><button onclick="rz('fj',2)" aria-label="Besarkan">+</button></span>
+<div class="rr rr-tog"><span class="rl" title="Tampilan"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="rt">Tampilan</span></span><span class="rchips"><button class="chip" id="t_fg" onclick="rt('fg')" title="Furigana di atas kanji. Mode Samar: muncul saat kursor di atas kata"></button><button class="chip" id="t_pu" onclick="rt('pu')" title="Kata bergaris titik-titik: arahkan kursor atau ketuk untuk melihat bacaan dan artinya"></button><button class="chip" id="t_id" onclick="rt('id')"></button><button class="chip" id="t_vk" onclick="rt('vk')"></button><button class="chip" id="t_tts" onclick="rt('tts')"></button><button class="chip" id="t_pdf" onclick="rt('pdf')" title="Tampilkan halaman PDF asli. Ketuk kartu halaman untuk memilih halaman PDF yang ditampilkan"></button></span></div>
+<div class="rr rr-sz"><span class="rl" title="Ukuran"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span class="rt">Ukuran</span></span><span class="rsz"><span class="sz">Jepang <button onclick="rz('fj',-2)" aria-label="Kecilkan">−</button><b id="zjp"></b><button onclick="rz('fj',2)" aria-label="Besarkan">+</button></span>
 <span class="sz">Terjemah <button onclick="rz('ft',-1)" aria-label="Kecilkan">−</button><b id="ztr"></b><button onclick="rz('ft',1)" aria-label="Besarkan">+</button></span></span>
 </div>
-<div class="rr" id="ttsr"><span class="mu">TTS Jepang</span>
+<div class="rr" id="ttsr"><span class="rl" title="TTS Jepang"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="rt">TTS Jepang</span></span>
 <span class="sz">Kecepatan <select id="trt" onchange="tsetR(+this.value)" aria-label="Kecepatan suara"><option value="0.6">0,6×</option><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.2">1,2×</option></select></span>
 <span class="sz">Suara <select id="tvs" onchange="tsetV(this.value)" aria-label="Pilih suara Jepang"></select></span></div>
 </div>
@@ -736,7 +877,7 @@ html.lang-ar{--far:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","D
 <li>TTS Jepang (Baca Transkrip): tombol ▶ di tiap paragraf memutar paragraf itu dan berubah jadi ■ (jeda) saat dibaca; ▶ Putar semua membacakan berurutan sampai akhir bab (halaman berganti otomatis). Menekan ▶ di paragraf lain saat Putar semua aktif hanya memutar paragraf itu (tidak berlanjut); menekan Putar semua lagi memulai dari paragraf terakhir yang diputar. Pindah halaman menghentikan suara. Paragraf yang dibaca diberi garis tepi, kata yang diucapkan disorot kuning (jika suara mendukung). Memakai suara bawaan sistem; bila tidak ada suara Jepang, pasang paket bahasa Jepang di Windows. Bacaan mengikuti kolom Furigana bila ada.</li>
 <li>Kuis/Latihan di Studio Kerja: pilih + Kuis pada tab Bab, Sub Bab, atau Sub Sub Bab. Buka bagian Buat soal dengan AI, centang Materi (bagian transkrip yang dijadikan bahan), pilih Level (Mudah, Sedang, atau Sulit), Jenis soal (kelompok 文字・語彙, 文法, 読解, dan 練習), dan Jumlah (5 sampai 50). Centang Tambahkan ke soal yang ada bila soal lama tidak ingin diganti. Setiap soal bisa diedit: teks soal, pilihan, jawaban benar (pilihan bulat), penjelasan, dan level; tombol ↑ dan ↓ mengatur urutan. Pembuatan soal hanya memakai materi yang dicentang; Acuan Format dan Glosarium tidak dipakai di sini.</li>
 <li>Daftar soal kuis di Studio Kerja bisa dicari lewat pilihan Level dan Jenis soal di atas daftar; tombol Hapus filter menampilkan semua soal lagi.</li>
-<li>Kuis/Latihan di Baca Transkrip: soal langsung tampil, 5 soal acak. Tombol Ulangi mengulang soal yang sama, Acak Soal mengambil soal acak baru, Atur ulang membuka pengaturan Jenis soal, Level (Mudah, Sedang, Sulit, atau Campur yang mengambil soal dari ketiga level), dan Banyak soal. Jawaban benar berbunyi satu tetes air, jawaban salah dua tetes dengan nada menurun; Suara bisa dimatikan. Level tiap soal diisi AI saat soal dibuat dan bisa diubah di Studio.</li>
+<li>Kuis/Latihan di Baca Transkrip: soal langsung tampil, 5 soal acak. Tombol Ulangi mengulang soal yang sama, Acak Soal mengambil soal acak baru, Atur ulang membuka pengaturan Jenis soal, Level (Mudah, Sedang, Sulit, atau Campur yang mengambil soal dari ketiga level), dan Banyak soal. Jawaban benar berbunyi satu tetes air, jawaban salah dua tetes dengan nada menurun. Setelah soal terakhir dijawab, Hasil tampil di paling bawah beserta tombol Ulangi dan Acak Soal. Level tiap soal diisi AI saat soal dibuat dan bisa diubah di Studio.</li>
 <li>Cari Teks (di baris atas Baca Transkrip, di kiri ▶ Putar semua): mencari di seluruh halaman buku yang aktif. Jumlah hasil tampil di samping kolom, misalnya 3/12 (hasil ke-3 dari 12 kemunculan). Tombol ▲ dan ▼, atau Enter dan Shift+Enter, menggulir ke hasil sebelumnya dan berikutnya. Kata yang dicari disorot kuning di teks Jepang, terjemahan, dan kosakata; hasil yang sedang dipilih berwarna oranye. Tombol Buka halaman pada kartu hasil membuka halaman itu secara penuh.</li>
 <li>Pintasan: tombol ← dan → pindah halaman PDF di Studio Kerja (tidak aktif saat kursor berada di kolom isian). Esc menutup menu Transkrip di Studio dan bilah tampilan di Baca Transkrip. Berkas PDF juga bisa diseret ke panel PDF. Di ponsel, geser layar ke kiri atau kanan di Studio Kerja untuk berpindah antara tab PDF dan Transkrip.</li>
 <li>Acuan Format dan Glosarium: keduanya disertakan ke AI pada setiap Proses dengan AI. Acuan Format berisi aturan penulisan (tombol Pulihkan acuan bawaan mengembalikan teks awal), Glosarium berisi daftar istilah satu per baris, misalnya 学校 (がっこう) = sekolah. Perubahan hanya berlaku untuk halaman yang diproses sesudahnya.</li>
@@ -849,7 +990,7 @@ function bodyT(i,x){let h=bodyT0(i,x);if(LG!=='ar')return h;
  return h.replaceAll('placeholder="Kanji"','dir="rtl" placeholder="Kata kepala (كَتَبَ)"').replaceAll('placeholder="Bacaan (なん・なに)"','hidden placeholder=""').replaceAll('placeholder="Goresan"','placeholder="Wazan"').replaceAll('<span class="mu">画</span>','').replaceAll('placeholder="Kata"','dir="rtl" placeholder="Kata Arab"').replaceAll('placeholder="Furigana {何|なん}{時|じ}"','dir="rtl" placeholder="Berharakat (tashkil)"')}
 /* ---- pilihan bahasa & teks antarmuka ---- */
 function pickLang(){document.documentElement.classList.add('pick')}
-function setLang(l){try{localStorage.setItem('tp_lang',l);sessionStorage.setItem('tp_lp','1')}catch(e){}if(l!==LG)location.reload();else document.documentElement.classList.remove('pick')}
+function setLang(l){try{localStorage.setItem('tp_lang',l);sessionStorage.setItem('tp_lp','1')}catch(e){}if(l!==LG)location.reload();else{document.documentElement.classList.remove('pick');view('baca')}}
 function soon(n){toast('Bahasa '+n+' masih dalam pengerjaan.',3500)}
 const PAN_AR=`<h2>Panduan · Bahasa Arab</h2><ol>
 <li>Setelah masuk, pilih bahasa transkrip. Bahasa Arab dan Jepang punya data terpisah (naskah, Acuan Format, Glosarium). Tombol Bahasa di kanan atas mengganti bahasa; Inggris, Mandarin, dan Korea masih dalam pengerjaan.</li>
@@ -865,15 +1006,15 @@ const PAN_AR=`<h2>Panduan · Bahasa Arab</h2><ol>
 <li>Pencarian teks mencocokkan huruf persis; ketik dengan atau tanpa harakat sesuai teks yang tampil. Periksa semua hasil AI, terutama harakat akhir kata dan ayat Al-Qur'an, sebelum dipakai.</li>
 <li>Data tersimpan di browser ini. Buat Cadangan JSON berkala lewat Pengaturan AI; nama file memuat tanda Arab_ dan waktu simpan.</li></ol>`;
 function applyLang(){
- const b=$('#blang');if(b)b.textContent='Bahasa: '+(LG==='ar'?'العربية':'日本語');
+ const b=$('#blt');if(b)b.textContent='Bahasa: '+(LG==='ar'?'العربية':'日本語');
  if(LG!=='ar'){
   $('.logo').insertAdjacentHTML('beforeend','<span class="mu" lang="ja" style="font:600 15px \'Noto Sans JP\',\'Yu Gothic\',\'Meiryo\',sans-serif">日本語</span>');
   return;
  }
  document.title='Transkrip PDF · Arab';
- $('.logo').insertAdjacentHTML('beforeend','<span class="mu" style="font:600 15px \'Noto Naskh Arabic\',serif">العربية</span>');
+ $('.logo').insertAdjacentHTML('beforeend','<span class="mu" style="font:600 15px \'Scheherazade New\',Amiri,\'Noto Naskh Arabic\',serif">العربية</span>');
  $('#qs').placeholder='Cari teks Arab / arti / Hal.';
- $('#ttsr>.mu').textContent='TTS Arab';$('#tvs').setAttribute('aria-label','Pilih suara Arab');
+ $('#ttsr .rt').textContent='TTS Arab';$('#tvs').setAttribute('aria-label','Pilih suara Arab');
  $('.rsz .sz').firstChild.nodeValue='Arab ';
  const p=$$('#v-fmt .pg>p.mu');
  p[0].innerHTML='Aturan penulisan yang selalu disertakan ke AI setiap kali Anda menekan <b>Proses dengan AI</b> di Studio Kerja. Isi bawaannya untuk buku Arab terdiri dari lima bagian: ATURAN TRANSKRIP (arah kanan ke kiri, ayat Al-Qur\'an, hadis, syair, catatan kaki), HALAMAN LATIHAN, TASYKIL (HARAKAT), KOSAKATA, dan TERJEMAHAN.';
@@ -1034,10 +1175,10 @@ function list(){
   if(x.h!==l){h+=`<div class="hm" id="h${x.h}">Hal. ${x.h}${x.h===0?' (Sampul)':''}</div>`;l=x.h}
   h+=`<div class="p"><div class="pt">
   Hal. <input class="n" type="number" value="${x.h}" onchange="up(${i},'h',+this.value,1)">
-  Bab <select onchange="mvTo(${i},+this.value,-1)" aria-label="Pindahkan ke bab" title="Pindahkan paragraf ke bab lain">${bo}</select>
-  Sub Bab <select onchange="mvTo(${i},D.b,+this.value)" aria-label="Pindahkan ke sub bab" title="${ss.length?'Pindahkan paragraf ke sub bab lain':'Belum ada sub bab. Tambah lewat + Sub Bab.'}"${ss.length?'':' disabled'}>${so}</select><span class="sp"></span>
-  <button onclick="mv(${i},-1)" title="Pindah ke atas, sebelum paragraf di atasnya" aria-label="Pindah ke atas"${i<1?' disabled':''}>↑</button><button onclick="mv(${i},1)" title="Pindah ke bawah, sesudah paragraf di bawahnya" aria-label="Pindah ke bawah"${i>=ps.length-1?' disabled':''}>↓</button>
-  <button onclick="ins(${i})">+ Di bawah</button><button onclick="insT(${i})" title="Sisipkan baris tabel kosakata di bawah">+ Baris tabel</button><button class="dng" onclick="rm(${i})" aria-label="Hapus">×</button></div>
+  <span class="sp"></span><details class="mo"><summary aria-label="Menu paragraf" title="Pindah, sisipkan, atau hapus paragraf">⋯</summary><div class="mop"><div class="mor">Bab <select onchange="mvTo(${i},+this.value,-1)" aria-label="Pindahkan ke bab" title="Pindahkan paragraf ke bab lain">${bo}</select>
+  Sub Bab <select onchange="mvTo(${i},D.b,+this.value)" aria-label="Pindahkan ke sub bab" title="${ss.length?'Pindahkan paragraf ke sub bab lain':'Belum ada sub bab. Tambah lewat + Sub Bab.'}"${ss.length?'':' disabled'}>${so}</select></div>
+  <div class="mor"><button onclick="mv(${i},-1)" title="Pindah ke atas, sebelum paragraf di atasnya" aria-label="Pindah ke atas"${i<1?' disabled':''}>↑ Naik</button><button onclick="mv(${i},1)" title="Pindah ke bawah, sesudah paragraf di bawahnya" aria-label="Pindah ke bawah"${i>=ps.length-1?' disabled':''}>↓ Turun</button>
+  <button onclick="ins(${i})">+ Di bawah</button><button onclick="insT(${i})" title="Sisipkan baris tabel kosakata di bawah">+ Baris tabel</button><button class="dng" onclick="rm(${i})" aria-label="Hapus">× Hapus</button></div></div></details></div>
   ${x.tb?bodyT(i,x):bodyP(i,x)}</div>`;
  });
  $('#ls').innerHTML=h||'<div class="empty">Belum ada paragraf. Proses halaman PDF dengan AI, tempel teks, atau ubah kata pencarian.</div>';
@@ -1210,7 +1351,7 @@ function cari(qq,R,c,gd,w){
 }
 var RM=[],RMI=-1,RGC=0;
 function rsInfo(){const n=$('#rsn'),a=$('#rsp'),b=$('#rsd');if(!n)return;
- n.textContent=!rq?'':RM.length?(RMI+1)+'/'+RM.length:'0';a.disabled=b.disabled=!RM.length}
+ n.textContent=!rq?'':RM.length?(RMI+1)+'/'+RM.length:'0';a.disabled=b.disabled=!RM.length;n.classList.toggle('none',!!rq&&!RM.length);if(n.parentNode)n.parentNode.classList.toggle('on',!!rq)}
 function rsGo(d){if(!RM.length)return;RMI=(RMI+d+RM.length)%RM.length;
  RM.forEach(g=>g.forEach(m=>m.classList.remove('cur')));RM[RMI].forEach(m=>m.classList.add('cur'));
  RM[RMI][0].scrollIntoView({block:'center'});rsInfo()}
@@ -1342,7 +1483,7 @@ document.addEventListener('click',e=>{const p=e.composedPath(),has=f=>p.some(n=>
 function rpz(d){const R=RS();R.pz=Math.max(.5,Math.min(3,Math.round((R.pz+d)*100)/100));$('#rpz').textContent=Math.round(R.pz*100)+'%';clearTimeout(rpz._s);rpz._s=setTimeout(save,300);rpdf()}
 const TT={fg:LG==='ar'?'Klik untuk berganti. Tampil: teks berharakat (tashkil) lengkap. Sembunyi: teks polos seperti cetakan.':'Klik untuk berganti. Tampil: furigana selalu terlihat. Samar: muncul saat kursor di atas kata. Sembunyi: tanpa furigana.',pu:'Klik untuk berganti. Tampil: kata bergaris titik dan pop up arti saat disorot. Sembunyi: tanpa garis dan tanpa pop up.',id:'Klik untuk berganti. Tampil: terjemahan terlihat. Samar: kabur, klik untuk melihat. Sembunyi: terjemahan disembunyikan.',vk:'Klik untuk berganti. Tampil: daftar kosakata terlihat. Sembunyi: tanpa daftar kosakata.',tts:'Klik untuk berganti. Tampil: tombol suara di tiap paragraf dan kontrol baca otomatis. Sembunyi: semua kontrol TTS disembunyikan.'};
 function rt(k){const R=RS();if(R.m[k]!==undefined){R.m[k]=(k==='pu'||k==='vk'||k==='tts'||(k==='fg'&&LG==='ar'))?(R.m[k]==='t'?'h':'t'):{t:'s',s:'h',h:'t'}[R.m[k]];if(k==='tts'&&R.m[k]==='h')tstop()}else R[k]=R[k]?0:1;save();baca()}
-function rz(k,d){const R=RS();R[k]=Math.max(k==='fj'?14:11,Math.min(k==='fj'?48:26,R[k]+d));save();baca()}
+function rz(k,d){const R=RS();R[k]=Math.max(k==='fj'?14:11,Math.min(k==='fj'?48:32,R[k]+d));save();baca()}
 function rmode(m){tstop();RS().mode=m;save();baca()}
 function secs(c){const o=[];c.b.forEach((b,bi)=>{o.push({b:bi,s:-1,t:-1,k:c.id+'|'+b.id,l:b.n,q:!!b.q});(b.s||[]).forEach((x,si)=>{o.push({b:bi,s:si,t:-1,k:c.id+'|'+b.id+'|'+x.id,l:b.n+' › '+x.n,q:!!x.q});(x.ss||[]).forEach((y,ti)=>o.push({b:bi,s:si,t:ti,k:c.id+'|'+b.id+'|'+x.id+'|'+y.id,l:b.n+' › '+x.n+' › '+y.n,q:!!y.q}))})});return o}
 function bkPages(){const o=[];secs(D.courses[D.c]).forEach(e=>{const d=D.docs[e.k];if(!d||!d.ps||!d.ps.length)return;[...new Set(d.ps.map(v=>v.h))].sort((m,n)=>m-n).forEach(h=>o.push({b:e.b,s:e.s,t:e.t,h,l:e.l}))});return o}
@@ -1424,7 +1565,7 @@ const tnw=x=>String(x).replace(/\s/g,'');
 function tclr(){try{if(window.CSS&&CSS.highlights)CSS.highlights.delete('ttsw')}catch(_){}}
 function tui(){
  if(tst!=='idle'&&tl[ti]&&!tl[ti].e.isConnected){tstop();return}
- const a=$('#tplay');if(a){const pa=tst==='play'&&tall,ps=tst==='pause'&&tall;a.textContent=pa?'■ Jeda':ps?'▶ Lanjut':'▶ Putar semua';a.title=pa?'Jeda pembacaan':ps?'Lanjutkan pembacaan':'Bacakan berurutan mulai dari paragraf terakhir yang diputar (atau halaman yang tampil) sampai akhir bab'}
+ const a=$('#tplay');if(a){const pa=tst==='play'&&tall,ps=tst==='pause'&&tall;a.textContent=pa?'■ Jeda':ps?'▶ Lanjut':'▶ Putar semua';a.classList.toggle('playing',pa);a.classList.toggle('paused',ps);a.title=pa?'Jeda pembacaan':ps?'Lanjutkan pembacaan':'Bacakan berurutan mulai dari paragraf terakhir yang diputar (atau halaman yang tampil) sampai akhir bab'}
  $$('#rd .rpa').forEach(e=>{const k=e.querySelector('.say-b');if(!k)return;const on=tst==='play'&&e.classList.contains('say');k.textContent=on?'■':'▶';k.title=on?'Jeda':'Putar paragraf ini'});
 }
 function tstop(){tkn++;if(TTS)speechSynthesis.cancel();tst='idle';tl=[];ti=0;tclr();$$('.rpa.say').forEach(e=>e.classList.remove('say'));tui()}
@@ -1887,12 +2028,18 @@ function qCard(i){
  if(dn&&x.e)b+=`<div class="qe"${LG==='ar'?` dir="${bdir(x.e)}"`:''}>${qh(x.e)}</div>`;
  return `<article class="qcard${dn?(a.ok?' ok':' bad'):''}" id="qc_${i}">${b}</article>`;
 }
+var QOPT=false;
 function qSum(){
- const e=$('#qsum');if(!e)return;const z=qzd(),run=QP.run||[],N=run.length,v=run.map(i=>QP.a[i]).filter(Boolean),A=v.length,ok=v.filter(a=>a.ok).length;
+ const e=$('#qsum');if(!e)return;const z=qzd(),run=QP.run||[],N=run.length,v=run.map(i=>QP.a[i]).filter(Boolean),A=v.length,ok=v.filter(a=>a.ok).length,fin=N>0&&A===N;
  let h=`<span><b>${A}/${N}</b> terjawab · <b class="okc">${ok}</b> benar</span>`;
- if(N&&A===N){if(!z.best||ok/N>z.best.s/z.best.n){z.best={s:ok,n:N};save()}h=`<span>Skor <b>${ok}/${N}</b> (${Math.round(ok/N*100)}%) · terbaik ${z.best.s}/${z.best.n}</span>`}
- const bb=CB(),s1=sub(),s2=ssub(),loc=[bb.n,s1&&s1.n,s2&&s2.n].filter(Boolean).join(' › ');
- e.innerHTML=h+`<span class="qloc" title="${esc(loc)}">${esc(loc)}</span><span class="qm"><button onclick="qreset()" title="Soal yang sama, jawaban dikosongkan">Ulangi</button><button onclick="qshuf()" title="Ambil soal baru secara acak dengan pengaturan yang sama">Acak Soal</button><button onclick="qsetup()">Atur ulang</button><button onclick="qsndT()" aria-pressed="${D.qsnd!==0}" title="Suara tetes air saat menjawab">Suara: ${D.qsnd===0?'mati':'nyala'}</button></span>`;
+ if(fin&&(!z.best||ok/N>z.best.s/z.best.n)){z.best={s:ok,n:N};save()}
+ const op=QOPT,bb=CB(),s1=sub(),s2=ssub(),loc=[bb.n,s1&&s1.n,s2&&s2.n].filter(Boolean).join(' › ');
+ e.innerHTML=h+`<span class="qloc" title="${esc(loc)}">${esc(loc)}</span><span class="qmw"><button class="qmore" onclick="QOPT=!QOPT;qSum()" aria-expanded="${op}" title="Opsi kuis: ulangi, acak, atur ulang">${op?'Tutup':'Opsi'} ⋯</button></span>${op?`<span class="qm"><button onclick="qreset()" title="Soal yang sama, jawaban dikosongkan">Ulangi</button><button onclick="qshuf()" title="Ambil soal baru secara acak dengan pengaturan yang sama">Acak Soal</button><button onclick="qsetup()">Atur ulang</button></span>`:''}`;
+ const r=$('#qend');if(!r)return;
+ if(!fin){r.innerHTML='';QP.fin=false;return}
+ const pc=Math.round(ok/N*100);
+ r.innerHTML=`<article class="qcard qres"><div class="rph"><b>Hasil</b><span>${N} soal</span></div><div class="qscore"><b>${ok}/${N}</b><span>${pc}% benar · terbaik ${z.best.s}/${z.best.n}</span></div><div class="qact"><button onclick="qreset()" title="Soal yang sama, jawaban dikosongkan">Ulangi</button><button class="pri" onclick="qshuf()" title="Ambil soal baru secara acak dengan pengaturan yang sama">Acak Soal</button></div></article>`;
+ if(!QP.fin){QP.fin=true;setTimeout(()=>{const x=$('#qend');if(x)x.scrollIntoView({behavior:'smooth',block:'end'})},350)}
 }
 function qrefresh(i){const el=$('#qc_'+i);if(el)el.outerHTML=qCard(i);qSum()}
 function qpick(i,j){if(QP.a[i])return;const x=qzd().items[i];QP.a[i]={v:j,ok:j===x.a};qsnd(j===x.a);qrefresh(i)}
@@ -1913,7 +2060,6 @@ function qdrop(f,at,vol,dec){
  });
 }
 function qsnd(ok){
- if(D.qsnd===0)return;
  try{
   QAC=QAC||new (window.AudioContext||window.webkitAudioContext)();
   if(QAC.state==='suspended')QAC.resume();
@@ -1921,7 +2067,6 @@ function qsnd(ok){
   else{qdrop(988,0,.34,.5);qdrop(698,.34,.34,.6)}
  }catch(_){}
 }
-function qsndT(){D.qsnd=D.qsnd===0?1:0;save();if(D.qsnd!==0)qsnd(true);qSum()}
 const LVN={m:'Mudah',s:'Sedang',h:'Sulit',c:'Campur'};
 function qplc(z){const types=[...new Set(z.items.map(x=>x.t))],p=z.pl=z.pl||{n:5,t:null,lv:'c'};if(!p.lv)p.lv='c';return{types,sel:(p.t||types).filter(t=>types.includes(t)),p}}
 function qpool(z,c){return z.items.map((_,i)=>i).filter(i=>c.sel.includes(z.items[i].t)&&(c.p.lv==='c'||z.items[i].lv===c.p.lv))}
@@ -1942,12 +2087,12 @@ function qstart(){const r=qmake(qzd());if(!r.length)return toast('Tidak ada soal
 function qSetup(z){
  const c=qplc(z),cnt=t=>z.items.filter(x=>x.t===t&&(c.p.lv==='c'||x.lv===c.p.lv)).length,pool=qpool(z,c).length;
  const grp=[...new Set(QT.map(t=>t.g))];
- const tyH=grp.map((g,gi)=>{const ts=QT.filter(t=>t.g===g&&c.types.includes(t.k));return ts.length?`<div class="qtg"><button class="qgh" onclick="qpgrp(${gi})" title="Pilih atau kosongkan semua jenis ${esc(g)}">${esc(g)}</button>${ts.map(t=>`<button class="chip${c.sel.includes(t.k)?' on':''}" aria-pressed="${c.sel.includes(t.k)}" onclick="qpty('${t.k}')" title="${esc(t.d)}"><b lang="ja">${t.j}</b> ${esc(t.n)} (${cnt(t.k)})</button>`).join('')}</div>`:''}).join('');
+ const tyH=grp.map((g,gi)=>{const ts=QT.filter(t=>t.g===g&&c.types.includes(t.k));return ts.length?`<div class="qtg"><button class="qgh" onclick="qpgrp(${gi})" title="Pilih atau kosongkan semua jenis ${esc(g)}">${esc(g)}</button>${ts.map(t=>`<button class="chip${c.sel.includes(t.k)?' on':''}${cnt(t.k)?'':' z0'}" aria-pressed="${c.sel.includes(t.k)}" onclick="qpty('${t.k}')" title="${esc(t.d)}"><b lang="ja">${t.j}</b> ${esc(t.n)} (${cnt(t.k)})</button>`).join('')}</div>`:''}).join('');
  const lvc=l=>z.items.filter(x=>l==='c'||x.lv===l).length;
- const lvH=['m','s','h','c'].map(l=>`<button class="chip${c.p.lv===l?' on':''}" aria-pressed="${c.p.lv===l}" onclick="qplv('${l}')">${LVN[l]} (${lvc(l)})</button>`).join('');
+ const lvH=['m','s','h','c'].map(l=>`<button class="chip${c.p.lv===l?' on':''}${lvc(l)?'':' z0'}" aria-pressed="${c.p.lv===l}" onclick="qplv('${l}')">${LVN[l]} (${lvc(l)})</button>`).join('');
  const opts=[5,10,15,20,30].filter(n=>n<pool),cur=opts.includes(c.p.n)?c.p.n:0;
  return `<article class="qcard qset"><div class="rph"><b>Atur kuis</b><span>${z.items.length} soal tersedia</span></div>
-<div class="qf"><span class="ql">Level</span><div class="qv"><div class="qtg">${lvH}</div></div></div>
+<div class="qf"><span class="ql">Level</span><div class="qv"><div class="qtg lvg">${lvH}</div></div></div>
 <div class="qf"><span class="ql">Jenis soal</span><div class="qv">${tyH}</div></div>
 <div class="qf"><span class="ql">Banyak soal</span><div class="qv qrow"><select onchange="qpn(this.value)" aria-label="Banyak soal">${opts.map(n=>`<option value="${n}"${cur===n?' selected':''}>${n} soal</option>`).join('')}<option value="0"${cur===0?' selected':''}>Semua (${pool})</option></select><span class="mu">dari ${pool} soal pada pilihan ini${cur&&cur<pool?'. Soal dipilih acak.':''}</span></div></div>
 <div class="qact">${QP.run?'<button onclick="qback()">Kembali ke soal</button>':''}<button class="pri" onclick="qstart()"${pool?'':' disabled'}>Mulai dengan soal acak baru</button></div></article>`;
@@ -1958,7 +2103,7 @@ function qPlay(w){
  if(QP.run)QP.run=QP.run.filter(i=>z.items[i]);
  if(!QP.run||!QP.run.length){QP.a={};const r=qmake(z);if(r.length)QP.run=r;else{QP.run=null;QP.cfg=true}}
  if(QP.cfg){w.innerHTML='<div class="spread" style="--cols:1">'+qSetup(z)+'</div>';return}
- w.innerHTML='<div id="qsum" class="qsum"></div><div class="spread" style="--cols:1">'+QP.run.map(i=>qCard(i)).join('')+'</div>';qSum();
+ w.innerHTML='<div id="qsum" class="qsum"></div><div class="spread" style="--cols:1">'+QP.run.map(i=>qCard(i)).join('')+'</div><div id="qend" class="spread" style="--cols:1"></div>';qSum();
 }
 /* zoom PDF Studio: selisih 5%, tahan untuk mengulang */
 function zm(d){D.zoom=Math.max(.5,Math.min(3,Math.round((D.zoom+d)*100)/100));$('#zv').textContent=Math.round(D.zoom*100)+'%';clearTimeout(zm._s);zm._s=setTimeout(save,300);show()}
@@ -1969,7 +2114,7 @@ function zhold(id,d,f){f=f||zm;const b=$(id);let t=0,iv=0;const stop=()=>{clearT
 zhold('#zout',-.05);zhold('#zin',.05);zhold('#rpzo',-.05,rpz);zhold('#rpzi',.05,rpz);
 {const s1=stv;stv=function(){s1.apply(this,arguments);tabCenter()};const v1=view;view=function(){v1.apply(this,arguments);tabCenter()};addEventListener('resize',tabCenter)}
 /* ---------- v43: penyempurnaan UX ---------- */
-function uxKey(){const b=$('#bset');if(b){b.classList.toggle('nokey',!S.k);b.title=S.k?'Pengaturan AI':'API key belum diisi'}}
+function uxKey(){const hm=$('#hmore');if(hm)hm.classList.toggle('nokey',!S.k);const b=$('#bset');if(b){b.classList.toggle('nokey',!S.k);b.title=S.k?'Pengaturan AI':'API key belum diisi'}}
 function uxGrow(){const a=$$('#ls textarea').filter(t=>t.offsetParent);a.forEach(t=>t.style.height='auto');const h=a.map(t=>t.scrollHeight);a.forEach((t,i)=>t.style.height=Math.min(h[i]+2,360)+'px')}
 {const l0=list;list=function(){l0.apply(this,arguments);uxGrow()};
  const s0=stv;stv=function(){s0.apply(this,arguments);uxGrow()};
@@ -1989,8 +2134,17 @@ document.addEventListener('keydown',e=>{
  if($('#v-studio').hidden||ds.open||!pdf||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if(e.key==='ArrowRight')go(pg+1);else if(e.key==='ArrowLeft')go(pg-1);
 });
+(function(){const b=$('#hmore'),m=$('#hmenu');
+ const close=()=>{if(!m)return;m.hidden=true;if(b)b.setAttribute('aria-expanded','false')};
+ if(b&&m){b.addEventListener('click',e=>{e.stopPropagation();const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o))});m.addEventListener('click',e=>{if(e.target.closest('button'))close()})}
+ document.addEventListener('click',e=>{if(m&&!m.hidden&&!m.contains(e.target))close();$$('.mo[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
+ const cur=()=>{const bt=$('nav button.on'),c=$('#hcur');if(!bt||!c)return;const t=[...bt.childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue).join('').trim();const sv=bt.querySelector('svg.hi');if(sv)c.innerHTML=sv.outerHTML;else if(t)c.textContent=t;if(t){const h=$('#hmore');if(h){h.title='Halaman: '+t+'. Buka menu';h.setAttribute('aria-label','Menu, halaman aktif: '+t)}}};
+ const v0=view;view=function(){const r=v0.apply(this,arguments);cur();return r};cur();
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$$('.mo[open]').forEach(d=>d.removeAttribute('open'))}});
+})();
 uxKey();applyLang();
 migrate();syncTx();seg();all();
+view('baca');
 </script>
 </body>
 </html>
